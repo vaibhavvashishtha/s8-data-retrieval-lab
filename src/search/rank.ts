@@ -8,6 +8,9 @@ export function toMatch(query: string, site?: string): string {
   return site ? `(${terms}) AND site:"${site}"` : terms;
 }
 
-// Result order. Proposal: newest first. Document ids are assigned in date order, so rowid DESC is newest first,
-// and FTS5 can walk its index backwards and stop after one page.
-export const ORDER_BY = 'rowid DESC';
+// Result order: relevance. BM25 with column weights, in FTS column order: patient, author, title, body, site.
+// A clinician typing a surname means the patient. Newest-first ranked any note that mentioned a doctor with that
+// surname as highly as the patient's own records (precision@10 0.40 on docs/s8/judgements.yaml).
+// Weights from npm run relevance: patient 10 lifts patient matches above author and signature mentions; title 2 lets
+// "radiology Patel" prefer radiology reports. Cost: every match is scored, not just one page (ADR-001).
+export const ORDER_BY = 'bm25(documents_fts, 10.0, 1.0, 2.0, 1.0, 0.0)';
