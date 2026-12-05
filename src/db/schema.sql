@@ -35,3 +35,7 @@ CREATE VIRTUAL TABLE IF NOT EXISTS documents_fts USING fts5(
   content = '',
   tokenize = 'unicode61'
 );
+
+-- Search shows the latest version of each hit: (document_id, version DESC) matches that access path exactly,
+-- so the lookup is one index seek instead of a scan of every version. Cost: measured by npm run migrate (ADR-001).
+CREATE INDEX IF NOT EXISTS idx_versions_latest ON document_versions (document_id, version DESC);
