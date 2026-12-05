@@ -35,3 +35,10 @@ CREATE VIRTUAL TABLE IF NOT EXISTS documents_fts USING fts5(
   content = '',
   tokenize = 'unicode61'
 );
+
+-- Assistant's fix for "search is slow at 2M": index the columns the search uses.
+CREATE INDEX IF NOT EXISTS idx_documents_created ON documents (created_at);
+CREATE INDEX IF NOT EXISTS idx_documents_author ON documents (author);
+CREATE INDEX IF NOT EXISTS idx_patients_surname ON patients (surname);
+CREATE INDEX IF NOT EXISTS idx_versions_version ON document_versions (version);
+CREATE INDEX IF NOT EXISTS idx_versions_updated ON document_versions (updated_at);
