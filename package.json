@@ -8,14 +8,20 @@
     "node": ">=22"
   },
   "scripts": {
-    "test": "vitest run",
+    "test": "NODE_OPTIONS=--disable-warning=ExperimentalWarning vitest run",
     "typecheck": "tsc --noEmit",
     "task": "tsx scripts/task.ts",
     "scope": "tsx scripts/scope-check.ts",
     "context": "tsx scripts/context-budget.ts",
     "doctor": "bash scripts/doctor.sh",
     "pin-sonnet": "bash scripts/pin-sonnet.sh",
-    "check": "npm test && npm run typecheck"
+    "check": "npm test && npm run typecheck",
+    "seed": "NODE_OPTIONS=--disable-warning=ExperimentalWarning tsx scripts/seed.ts",
+    "migrate": "NODE_OPTIONS=--disable-warning=ExperimentalWarning tsx scripts/migrate.ts",
+    "bench": "NODE_OPTIONS=--disable-warning=ExperimentalWarning tsx scripts/bench.ts",
+    "explain": "NODE_OPTIONS=--disable-warning=ExperimentalWarning tsx scripts/explain.ts",
+    "relevance": "NODE_OPTIONS=--disable-warning=ExperimentalWarning tsx scripts/relevance.ts",
+    "dev": "NODE_OPTIONS=--disable-warning=ExperimentalWarning tsx src/api/app.ts"
   },
   "devDependencies": {
     "@types/node": "^22.20.7",
@@ -32,5 +38,8 @@
       "scripts/relevance.ts",
       "src/db/generate.ts"
     ]
+  },
+  "dependencies": {
+    "fastify": "^5.12.8"
   }
 }

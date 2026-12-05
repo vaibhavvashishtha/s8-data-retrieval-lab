@@ -1,0 +1,23 @@
+# Judged queries for npm run relevance, agreed with Dr Siddiqui's clinical informatics team.
+# A result is relevant when its patient (and document type, where named) matches. Protected: don't edit to pass.
+judgements:
+  - { id: J1,  q: Shah,                   relevant: { surname: Shah },   why: "A clinician searching a surname means the patient" }
+  - { id: J2,  q: Patel,                  relevant: { surname: Patel },  why: "Same, second most common surname" }
+  - { id: J3,  q: Iyer,                   relevant: { surname: Iyer },   why: "Surname shared with two doctors" }
+  - { id: J4,  q: Nair,                   relevant: { surname: Nair },   why: "Surname shared with two doctors" }
+  - { id: J5,  q: Khan,                   relevant: { surname: Khan },   why: "Surname shared with two doctors" }
+  - { id: J6,  q: Mehta,                  relevant: { surname: Mehta },  why: "A rarer surname" }
+  - { id: J7,  q: Chopra,                 relevant: { surname: Chopra }, why: "The rarest surname: doctors outnumber patients" }
+  - { id: J8,  q: Meera Shah,             relevant: { given: Meera, surname: Shah },  why: "Given name and surname" }
+  - { id: J9,  q: Arjun Patel,            relevant: { given: Arjun, surname: Patel }, why: "Given name and surname" }
+  - { id: J10, q: Kavya Nair,             relevant: { given: Kavya, surname: Nair },  why: "Given name and surname" }
+  - { id: J11, q: Rohan Khan,             relevant: { given: Rohan, surname: Khan },  why: "Given name and surname" }
+  - { id: J12, q: Diya Iyer,              relevant: { given: Diya, surname: Iyer },   why: "Given name and surname" }
+  - { id: J13, q: MRN100421,              relevant: { mrn: MRN100421 }, why: "Record number: exactly one patient" }
+  - { id: J14, q: MRN187002,              relevant: { mrn: MRN187002 }, why: "Record number: exactly one patient" }
+  - { id: J15, q: MRN243310,              relevant: { mrn: MRN243310 }, why: "Record number: exactly one patient" }
+  - { id: J16, q: discharge summary Shah, relevant: { surname: Shah, docType: Discharge summary },  why: "Type and surname" }
+  - { id: J17, q: radiology Patel,        relevant: { surname: Patel, docType: Radiology report }, why: "Type and surname" }
+  - { id: J18, q: lab results Gupta,      relevant: { surname: Gupta, docType: Lab results },      why: "Type and surname" }
+  - { id: J19, q: referral Reddy,         relevant: { surname: Reddy, docType: Referral letter },  why: "Type and surname" }
+  - { id: J20, q: operation note Singh,   relevant: { surname: Singh, docType: Operation note },   why: "Type and surname" }

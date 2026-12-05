@@ -1,0 +1,61 @@
+# Recorded staff searches from the portal's logs (names are synthetic). Format: query | optional site
+Patel
+Arjun Khan
+MRN124676
+Arjun Das
+Reddy
+Ananya Gupta
+Nair
+Kapoor
+Singh
+referral Nair
+Tara Nair
+Iyer | south
+Patel
+Kabir Joshi
+MRN147377
+Kapoor
+lab results Singh
+Ananya Kapoor
+Reddy
+Yash Khan
+Riya Gupta
+Nair
+radiology Reddy
+Dev Reddy
+lab results Pillai
+Gupta | west
+Reddy
+Gupta
+Ananya Joshi
+Sara Reddy
+referral Gupta
+Riya Khan
+MRN170763
+Ananya Nair
+lab results Verma
+Riya Iyer
+operation note Singh
+Reddy
+Rohan Gupta
+Iyer
+Gupta
+Dev Reddy
+Patel
+Kavya Nair
+MRN172987
+lab results Chopra
+MRN160491
+Nair
+Sharma
+Gupta
+MRN147801
+Shah
+Rao
+Sara Shah
+referral Kulkarni
+operation note Nair
+Tara Patel
+Rohan Singh
+discharge summary Khan
+Reddy
