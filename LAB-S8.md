@@ -147,3 +147,6 @@ their decision from what it says?
 | `✗ TARGET MISSED: only 5,000 documents` | The target is stated at 2,000,000: `npm run seed` |
 | `Blocked by task boundary` | `npm run task -- <the card you're on>` |
 | `Model blocked by guardrail` | `npm run pin-sonnet`, then restart `claude` |
+| `No test files found` | You're in a subfolder. `cd` to the repo root and run `npm test` there; don't run `npx vitest` from `docs/` |
+| `tsx: not found` or `vitest: not found` | `npm ci` in the repo root, then try again |
+| `fatal: invalid reference: s8/...` | The course branches are under `origin/` in your clone: type `origin/s8/...`, not `s8/...` |

@@ -32,7 +32,8 @@ Start with [`LAB-S8.md`](LAB-S8.md). Instructors: [`docs/s8/instructor/demo-guid
 | `npm run dev` | the API on http://127.0.0.1:3080/api/documents/search?q=shah |
 | `npm run task -- T-801` · `npm run scope` | task boundary and scope check |
 
-Branches: `s8/demo-0-start`, `s8/demo-1-indexed` (the demo), `s8/sample-ai-draft` (an assistant's "fix": an index on
-every column, for the debrief), `s8/solution` (both defects fixed, review, attribution and ADR-001).
+Branches: `origin/s8/demo-0-start`, `origin/s8/demo-1-indexed` (the demo), `origin/s8/sample-ai-draft` (an assistant's "fix": an index on
+every column, for the debrief), `origin/s8/solution` (both defects fixed, review, attribution and ADR-001).
+In a fresh clone they exist only under `origin/`, so type the prefix: `git switch -c mine origin/s8/solution`.
 
 Setup on the lab VM: [`docs/setup.md`](docs/setup.md).
