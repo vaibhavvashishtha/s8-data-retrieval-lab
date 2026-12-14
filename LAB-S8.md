@@ -7,7 +7,7 @@ query or the ranking is to blame. You will.
 
 Read first: [`docs/s8/case.md`](docs/s8/case.md) and [`docs/s8/proposal.md`](docs/s8/proposal.md).
 
-Guided lab 55 min: setup 5 · Part 1 review 15 · Part 2 measure 20 · Part 3 attribute 15. Independent build 40 min.
+Guided lab 55 min: setup 5 · Part 1 review 20 · Part 2 measure 15 · Part 3 attribute 15. Independent build 40 min.
 
 **Commit after each task card.** **Done means:** `npm run bench -- --check` ends with `✓ TARGET MET` and
 `npm run relevance -- --check` with `✓ RELEVANCE MET`. Checkpoint: query performance meets a stated target.
@@ -32,23 +32,38 @@ The full archive needs about **1.1 GB** of free disk (`df -h .`). Type **READY**
 
 ---
 
-## Part 1 · Review the proposal (15 min)
+## Part 1 · Two proposals, then the risks (20 min)
 
 ```bash
 npm run task -- T-801
 claude
 ```
 
+**Step 1 (5 min): your assistant proposes first.** Before it sees the vendor's design, so it can't just agree with it:
+
 ```
-Read docs/s8/proposal.md, docs/s8/case.md and the code it describes (src/db, src/search, src/api). List the risks
-you see at 2,000,000 documents: the API, the data model, the query, the ranking, privacy. For each, say how I could
-check it with npm run bench, npm run explain or npm run relevance. Don't change any code and don't edit my files.
+Don't open docs/s8/proposal.md yet. From docs/s8/case.md and src/db/schema.sql, propose the indexes (table,
+columns in order, and why that order) and the ranking for the main search: a clinician types a patient's surname
+and needs that patient's latest documents on the first page, at 2,000,000 documents. 15 lines at most.
+Don't change any code and don't edit my files.
 ```
 
-Write the risks you agree with in `docs/s8/review.md`. Look for: what runs once per result? what does each lookup use
+Paste its answer into `docs/s8/review.md` under `## Our assistant's proposal`.
+
+**Step 2 (15 min): compare, then review the vendor's proposal.**
+
+```
+Now read docs/s8/proposal.md and the code it describes (src/db, src/search, src/api). Where does it differ from
+the proposal you just made, on indexes and on ranking? Then list the risks you see at 2,000,000 documents: the API,
+the data model, the query, the ranking, privacy. For each, say how I could check it with npm run bench,
+npm run explain or npm run relevance. Don't change any code and don't edit my files.
+```
+
+Write the differences under `## Compared with the vendor's proposal` and the risks you agree with in `docs/s8/review.md`.
+Neither proposal is trusted yet: Part 2 measures them. Look for: what runs once per result? what does each lookup use
 to find its row? what does "newest first" mean for a surname search? what does the log line contain?
 
-## Part 2 · Measure at realistic volume (20 min)
+## Part 2 · Measure at realistic volume (15 min)
 
 ```bash
 npm run seed                    # 2,000,000 documents: about 30 s, 1 GB
