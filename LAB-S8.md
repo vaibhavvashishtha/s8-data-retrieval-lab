@@ -144,7 +144,7 @@ Mean precision@10: 1.00
 **Stretch:** type-ahead. Add `prefix = '2 3'` to the FTS table in `schema.sql`, re-seed, and measure the size and the
 speed of a two-letter search. Add it to ADR-001 as accepted or rejected, with the numbers.
 
-Behind? `git diff main origin/s8/solution -- src/ docs/` shows a finished build.
+Behind? `git diff main origin/s8/solution -- src/ docs/s8/` shows a finished build.
 
 ## Evidence check (pairs, in the debrief)
 
